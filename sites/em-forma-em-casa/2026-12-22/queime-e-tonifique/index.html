@@ -418,6 +418,7 @@ footer a{color:#fff}
 
 <script>
 var CHECKOUT='https://pay.hotmart.com/D109090001F?checkoutMode=10';
+(function(){var q=new URLSearchParams(location.search),x=[];['src','sck'].forEach(function(k){var v=q.get(k);if(v&&/^[A-Za-z0-9_-]{1,60}$/.test(v))x.push(k+'='+v)});if(CHECKOUT&&x.length)CHECKOUT+=(CHECKOUT.indexOf('?')<0?'?':'&')+x.join('&')})();
 document.querySelectorAll('[data-checkout]').forEach(function(a){
   if(CHECKOUT){a.href=CHECKOUT;a.addEventListener('click',function(){if(window.fbq)fbq('track','InitiateCheckout')})}
   else if(a.closest('.offer-card')){a.removeAttribute('href');a.classList.add('off');a.textContent='Vendas abrem em breve'}
