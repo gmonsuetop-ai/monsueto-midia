@@ -35,8 +35,8 @@ module.exports=async({fs,get,pub})=>{
  // 5. Pages shown after the purchase, for the funnels in the owner's Hotmart (the old /oferta-pack-* pages stay as they were)
  for(const p of ['oferta-gluteos/index.html','oferta-quema/index.html'])write(p,await get(HERE+p));
 
- // 5b. Products page, Brazil: two phrases that had no basis (no sales yet to call it the most chosen; 16 of the 17 exercises have a video)
- edit('produtos/index.html',[['<span class="eyebrow">O mais escolhido</span>','<span class="eyebrow">Treino guiado em casa</span>',1],['17 exercícios com vídeo.','17 exercícios com foto, 16 deles com vídeo.',1]]);
+ // 5b. Products page, Brazil: two phrases that had no basis (no sales yet to call it the most chosen; 13 of the 17 exercises have a video)
+ edit('produtos/index.html',[['<span class="eyebrow">O mais escolhido</span>','<span class="eyebrow">Treino guiado em casa</span>',1],['17 exercícios com vídeo.','17 exercícios com foto, 13 deles com vídeo.',1]]);
 
  // 6. No page on sale may still point to the old account
  for(const p of ['index.html','gluteos-en-casa/index.html','quema-y-tonifica/index.html','fuerte-despues-de-los-40/index.html','reto-21-dias-sin-azucar/index.html','gluteos-em-casa/index.html','oferta-gluteos/index.html','oferta-quema/index.html'])
