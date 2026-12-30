@@ -23,7 +23,7 @@ module.exports=async({fs,get,pub})=>{
   // Wording for Spain, and the sweeteners answer as in the PDF
   ['guía de endulzantes','qué dice la OMS de los edulcorantes',1],['¿Puedo usar endulzantes?','¿Puedo usar edulcorantes?',1],
   ['La guía explica qué dicen los estudios sobre los endulzantes y cómo usarlos con moderación mientras tu paladar se acostumbra.','Durante el reto, la idea es intentar no usarlos, para acostumbrar el paladar a menos dulce. La guía cuenta qué dice la OMS. Si tu médico te los indicó, sigue sus indicaciones.',1],
-  ['azúcar añadida','azúcar añadido',14],['está escondida','está escondido',1],['azúcar escondida','azúcar escondido',1],['el celular','el móvil',1],['un pan dulce','un bollo',1],['jugos','zumos',1],['snacks','meriendas',1],
+  ['azúcar añadida','azúcar añadido',11],['está escondida','está escondido',1],['azúcar escondida','azúcar escondido',1],['el celular','el móvil',1],['un pan dulce','un bollo',1],['jugos','zumos',1],['snacks','meriendas',1],
   ['lista del mercado','lista de la compra',3],['ingredientes del mercado','ingredientes del súper',2],['Pudín','Pudin',2]]);
  edit('index.html',[['<img src="fuerte-despues-de-los-40/img/sentadilla.webp" loading="lazy" alt="Mujer haciendo una sentadilla con mochila en la sala">','<img src="fuerte-despues-de-los-40/img/portada.webp" loading="lazy" style="object-position:center top" alt="Portada de Fuerte después de los 40">',1],
   ['<img src="reto-21-dias-sin-azucar/img/b1.webp" loading="lazy" alt="Agua de pepino, limón y menta">','<img src="reto-21-dias-sin-azucar/img/portada.webp" loading="lazy" style="object-position:center top" alt="Portada de Reto 21 días sin azúcar">',1],
