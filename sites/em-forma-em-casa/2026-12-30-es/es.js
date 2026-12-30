@@ -4,13 +4,13 @@ module.exports=async({fs,get,pub})=>{
  const F='fuerte-despues-de-los-40/',R='reto-21-dias-sin-azucar/',SVG=/<svg viewBox="0 0 600 600"[\s\S]*?<\/svg>/g;
  const edit=(rel,L)=>{let h=fs.readFileSync(pub(rel),'utf8');for(const [a,b,n] of L){const k=typeof a==='string'?h.split(a).length-1:(h.match(a)||[]).length;if(k!==n)throw new Error('es: '+rel+' expected '+n+' found '+k+': '+a);h=typeof a==='string'?h.split(a).join(b):h.replace(a,()=>b)}fs.writeFileSync(pub(rel),h);console.log('es: '+rel)};
  const cover=t=>'<img src="img/portada.webp" width="880" height="880" alt="Portada del ebook '+t+'">';
- for(const [r,o] of [['fuerte/portada.webp',F],['fuerte/sentadilla.webp',F],['fuerte/remo.webp',F],['fuerte/granjero.webp',F],['reto/portada.webp',R]])fs.writeFileSync(pub(o+'img/'+r.split('/')[1]),await get(r));
+ for(const [r,o] of [['fuerte/portada.webp',F],['fuerte/silla.webp',F],['fuerte/remo.webp',F],['fuerte/granjero.webp',F],['reto/portada.webp',R]])fs.writeFileSync(pub(o+'img/'+r.split('/')[1]),await get(r));
  edit(F+'index.html',[[SVG,cover('Fuerte después de los 40'),3],
   ['Un ebook en PDF de 20 páginas','Un ebook en PDF de 30 páginas, con foto en cada ejercicio',1],['<li>Ebook en PDF de 20 páginas</li>','<li>Ebook en PDF de 30 páginas</li>',1],
   ['Calendario de 28 días con caminatas y descanso','Calendario de 28 días: tocas el día y se abre la sesión',1],
   ['22 ejercicios explicados paso a paso, muchos con vídeo','22 fichas paso a paso, 13 de ellas con vídeo',1],
   ['Pruebas de progreso del día 1 y del día 26, y diario de entrenamiento','6 pruebas para comparar el día 1 con el día 26, y diario de entrenamiento',1],
-  ['Sentadilla goblet con mochila','Sentadilla con botella',2]]);
+  ['Sentadilla goblet con mochila','Levantarse de la silla',2],['img/sentadilla.webp','img/silla.webp',1]]);
  edit(R+'index.html',[[SVG,cover('Reto 21 días sin azúcar'),3],
   ['Un ebook en PDF de 16 páginas','Un ebook en PDF de 32 páginas',1],['<li>Ebook en PDF de 16 páginas</li>','<li>Ebook en PDF de 32 páginas</li>',1],
   ['Calendario de 21 días con un reto pequeño cada día','Calendario de 21 días: tocas el día y se abre la tarea, con 3 pasos y qué comer',1],
