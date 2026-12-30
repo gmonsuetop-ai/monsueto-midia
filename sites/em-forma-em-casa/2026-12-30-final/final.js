@@ -32,7 +32,10 @@ module.exports=async({fs,get,pub})=>{
  edit('fuerte-despues-de-los-40/index.html',[[M1,M2,1],M3]);edit('reto-21-dias-sin-azucar/index.html',[[M1,M2,1],M3]);
  edit('gracias/index.html',[['en tu celular o computadora','en tu móvil u ordenador',1]]);
 
- // 5. No page on sale may still point to the old account
- for(const p of ['index.html','gluteos-en-casa/index.html','quema-y-tonifica/index.html','fuerte-despues-de-los-40/index.html','reto-21-dias-sin-azucar/index.html','gluteos-em-casa/index.html'])
-  for(const c of ['C108955254F','D108955267U','B109071852B','M109071908X'])if(read(p).includes(c))throw new Error('final: old checkout in '+p);
+ // 5. Pages shown after the purchase, for the funnels in the owner's Hotmart (the old /oferta-pack-* pages stay as they were)
+ for(const p of ['oferta-gluteos/index.html','oferta-quema/index.html'])write(p,await get(HERE+p));
+
+ // 6. No page on sale may still point to the old account
+ for(const p of ['index.html','gluteos-en-casa/index.html','quema-y-tonifica/index.html','fuerte-despues-de-los-40/index.html','reto-21-dias-sin-azucar/index.html','gluteos-em-casa/index.html','oferta-gluteos/index.html','oferta-quema/index.html'])
+  for(const c of ['C108955254F','D108955267U','B109071852B','M109071908X','U109001758D','A108977706B'])if(read(p).includes(c))throw new Error('final: old checkout in '+p);
 };
