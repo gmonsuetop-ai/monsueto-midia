@@ -13,6 +13,7 @@ module.exports=async({fs,get,pub})=>{
  edit('produtos/index.html',[
   ['17 exercícios com foto, 13 deles com vídeo.','17 exercícios em 3 níveis, com foto do começo e do fim e vídeo em 13 deles. Feito para quem nunca treinou.',1],
   ['Cada pack junta o plano principal e 3 guias em uma única compra.','Cada pack junta o plano principal e 3 guias em uma única compra, com um guia que mostra por onde começar.',1],
+  ['Celulite + Força em Casa, em um só PDF.','Celulite + Força em Casa. São 4 PDFs e um guia para saber por onde começar.',1],['Receitas Low Carb, em 4 PDFs.','Receitas Low Carb. São 4 PDFs e um guia para saber por onde começar.',1],
   ['Tem opção sem saltos.','Tem opção sem saltos e foto do começo e do fim de cada movimento.',1],
   ['uma rotina de pernas de 15 minutos.','uma rotina de pernas de 15 minutos, com foto do começo e do fim de cada movimento.',1],
   ['3 rotinas de 10 minutos, 12 exercícios explicados passo a passo e um plano de 4 semanas.','3 rotinas de 10 minutos e um plano de 4 semanas, com 12 exercícios em 3 níveis explicados passo a passo.',1],
@@ -29,6 +30,7 @@ module.exports=async({fs,get,pub})=>{
   ['alt="Página dos treinos de força"><p>Treinos de Força</p>','alt="Página do treino Queima B, com 3 níveis em cada exercício"><p>Treinos com 3 níveis e versão sem pulo</p>',1],
   ['alt="Página dos treinos de queima com versão sem saltos"><p>Treinos de Queima, com versão sem saltos</p>','alt="Página com a foto do começo e do fim do agachamento e da ponte de glúteos"><p>Foto do começo e do fim, passo a passo</p>',1],
   ['<li>21 exercícios explicados passo a passo, com uma versão mais fácil e outra mais difícil</li>','<li>21 exercícios em 3 níveis, com foto do começo e do fim, passo a passo, onde sentir e como respirar</li>\n        <li>Página "Seu primeiro treino", para quem nunca treinou</li>',1],
+  ['alt="Mergulho na cadeira"><p>Mergulho na cadeira</p>','alt="Tríceps na cadeira"><p>Tríceps na cadeira</p>',1],
   ['<li>21 exercícios, com opção sem saltos</li>','<li>21 exercícios em 3 níveis, com opção sem saltos</li>',1]]);
  book(Q+'index.html','img/capa.webp','Capa do e-book Queime e Tonifique em Casa');
 
@@ -84,5 +86,12 @@ module.exports=async({fs,get,pub})=>{
  cv('oferta-quema/index.html',[['queime','Quema y Tonifica en Casa · Plan 30 Días'],['prato','Plato Inteligente'],['rotinas','Rutinas Express de 10 Minutos'],['receitas','Recetario Low Carb']]);
  edit('oferta-gluteos/index.html',[['4 ebooks en un solo archivo','una guía y 4 ebooks',1],['un solo PDF con índice para ir a cada ebook.','5 PDF: una guía para saber por dónde empezar y los 4 ebooks.',1]]);
  edit('oferta-quema/index.html',[['4 PDF, uno para cada ebook.','5 PDF: una guía para saber por dónde empezar y los 4 ebooks.',1]]);
+ // 7. The sample pages open in full size with a tap, and the page with the photos takes the whole width on phones
+ for(const [rel,t] of [[Q+'index.html','Toque em uma página para ver em tamanho grande.'],[G+'index.html','Toque em uma página para ver em tamanho grande.'],[E+'index.html','Toca una página para verla en grande.'],[S+'index.html','Toca una página para verla en grande.']]){
+  let h=read(rel),n=0;h=h.replace(/<div><img src="(img\/pg[^"]+)"([^>]*)>/g,(m,a,b)=>{n++;return '<div><a href="'+a+'" target="_blank" rel="noopener"><img src="'+a+'"'+b+'></a>'});
+  if(n!==3||h.split('</head>').length!==2||h.split('<div class="inside">').length!==2)throw new Error('cara-nova: sample pages '+rel+' '+n);
+  const i=h.indexOf('<div class="inside">');let d=0,j=i;const re=/<div|<\/div>/g;re.lastIndex=i;for(let m;(m=re.exec(h));){d+=m[0]==='<div'?1:-1;if(!d){j=re.lastIndex;break}}
+  h=h.slice(0,j)+'<p class="note" style="text-align:center">'+t+'</p>'+h.slice(j);
+  write(rel,h.replace('</head>','<style>@media(max-width:700px){.inside div:last-child{max-width:100%}}</style>\n</head>'))}
  await Promise.all(J);
 };
