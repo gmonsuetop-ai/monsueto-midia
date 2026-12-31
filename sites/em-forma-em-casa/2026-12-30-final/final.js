@@ -45,6 +45,9 @@ module.exports=async({fs,get,pub})=>{
  edit('queime-e-tonifique/index.html',[['<li>Botão para ver o vídeo dos exercícios</li>','<li>Vídeo em 16 dos 21 exercícios</li>',2],
   ['com o tempo, uma dica e o botão para ver o vídeo.','com o tempo, uma dica e o botão para ver o vídeo ou a foto com o passo a passo.',1]]);
 
+ // 5d. Sample pages of the e-books, as they are in the corrected PDFs (2026-12-31)
+ for(const [f,to] of [['gluteos-pt-pg7','gluteos-em-casa/img/pg7'],['gluteos-es-pg7','gluteos-en-casa/img/pg7'],['queime-pt-pg7','queime-e-tonifique/img/pg7'],['queime-pt-pg9','queime-e-tonifique/img/pg9']]){if(!fs.existsSync(pub(to+'.webp')))throw new Error('final: no '+to);write(to+'.webp',await get(HERE+'paginas/'+f+'.webp'))}
+
  // 6. No page on sale may still point to the old account
  for(const p of ['index.html','gluteos-en-casa/index.html','quema-y-tonifica/index.html','fuerte-despues-de-los-40/index.html','reto-21-dias-sin-azucar/index.html','gluteos-em-casa/index.html','oferta-gluteos/index.html','oferta-quema/index.html'])
   for(const c of ['C108955254F','D108955267U','B109071852B','M109071908X','U109001758D','A108977706B'])if(read(p).includes(c))throw new Error('final: old checkout in '+p);
