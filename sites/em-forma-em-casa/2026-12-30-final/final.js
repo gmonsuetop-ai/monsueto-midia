@@ -36,7 +36,14 @@ module.exports=async({fs,get,pub})=>{
  for(const p of ['oferta-gluteos/index.html','oferta-quema/index.html'])write(p,await get(HERE+p));
 
  // 5b. Products page, Brazil: two phrases that had no basis (no sales yet to call it the most chosen; 13 of the 17 exercises have a video)
- edit('produtos/index.html',[['<span class="eyebrow">O mais escolhido</span>','<span class="eyebrow">Treino guiado em casa</span>',1],['17 exercícios com vídeo.','17 exercícios com foto, 13 deles com vídeo.',1]]);
+ edit('produtos/index.html',[['<span class="eyebrow">O mais escolhido</span>','<span class="eyebrow">Treino guiado em casa</span>',1],['17 exercícios com vídeo.','17 exercícios com foto, 13 deles com vídeo.',1],
+  ['Cada pack junta o plano principal e 3 guias em um só PDF, com índice.','Cada pack junta o plano principal e 3 guias em uma única compra.',1],
+  ['Rotinas Express + Receitas Low Carb, em um só PDF.','Rotinas Express + Receitas Low Carb, em 4 PDFs.',1],
+  ['3 rotinas de 10 minutos e um plano de 4 semanas, com vídeos.','3 rotinas de 10 minutos, 12 exercícios explicados passo a passo e um plano de 4 semanas.',1],
+  ['8 rotinas curtas para os dias corridos, com vídeo de cada exercício.','8 rotinas curtas para os dias corridos, com 22 exercícios em vídeo.',1]]);
+ // 5c. Queime page: 16 of the 21 exercises have a video
+ edit('queime-e-tonifique/index.html',[['<li>Botão para ver o vídeo dos exercícios</li>','<li>Vídeo em 16 dos 21 exercícios</li>',2],
+  ['com o tempo, uma dica e o botão para ver o vídeo.','com o tempo, uma dica e o botão para ver o vídeo ou a foto com o passo a passo.',1]]);
 
  // 6. No page on sale may still point to the old account
  for(const p of ['index.html','gluteos-en-casa/index.html','quema-y-tonifica/index.html','fuerte-despues-de-los-40/index.html','reto-21-dias-sin-azucar/index.html','gluteos-em-casa/index.html','oferta-gluteos/index.html','oferta-quema/index.html'])
