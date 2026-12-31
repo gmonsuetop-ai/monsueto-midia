@@ -94,5 +94,20 @@ module.exports=async({fs,get,pub})=>{
   const i=h.indexOf('<div class="inside">');let d=0,j=i;const re=/<div|<\/div>/g;re.lastIndex=i;for(let m;(m=re.exec(h));){d+=m[0]==='<div'?1:-1;if(!d){j=re.lastIndex;break}}
   h=h.slice(0,j)+'<p class="note" style="text-align:center">'+t+'</p>'+h.slice(j);
   write(rel,h.replace('</head>','<style>@media(max-width:700px){.inside div:last-child{max-width:100%}}</style>\n</head>'))}
+
+ // 8. Forte depois dos 40 / Fuerte despues de los 40, remade for beginners too (2026-12-31, 32 pages)
+ const F='fuerte-despues-de-los-40/';J.push(img('fes-calendario',F+'img/pg-calendario.webp'),img('fes-treino',F+'img/pg-sesion.webp'),img('fes-ficha',F+'img/pg-ficha.webp'));
+ edit('produtos/index.html',[['em casa, sem saltos, e cada exercício em 3 níveis. Para mulheres de 40 anos ou mais.','em casa, sem saltos. 22 exercícios em 3 níveis, com fotos do movimento e vídeo em 13 deles. Feito para mulheres de 40 anos ou mais que nunca treinaram.',1]]);
+ const pf=(f,alt,t)=>'<div><a href="img/'+f+'.webp" target="_blank" rel="noopener"><img src="img/'+f+'.webp" width="1080" height="1528" loading="lazy" alt="'+alt+'"></a><p>'+t+'</p></div>';
+ const EX='<section style="background:var(--sand)">\n  <div class="wrap">\n    <div class="narrow">\n      <span class="eyebrow">Algunos ejercicios del plan</span>';
+ edit(F+'index.html',[
+  ['</head>','<style>.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.inside img{width:100%;height:auto;border-radius:12px;box-shadow:0 10px 24px -14px rgba(0,0,0,.35);background:#fff}.inside p{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}@media(max-width:700px){.inside{grid-template-columns:1fr 1fr}.inside div:last-child{grid-column:1/-1}}</style>\n</head>',1],
+  ['Un ebook en PDF de 30 páginas, con foto en cada ejercicio, para leer','Un ebook en PDF de 32 páginas, hecho para quien nunca ha entrenado, para leer',1],['<li>Ebook en PDF de 30 páginas</li>','<li>Ebook en PDF de 32 páginas</li>',1],
+  ['<li>22 fichas paso a paso, 13 de ellas con vídeo</li>','<li>Página "Tu primer entrenamiento": el día 1 en 6 pasos</li><li>22 fichas con fotos del movimiento, el paso a paso, dónde notarlo, cómo respirar y el error más común</li><li>Vídeo en 13 de los 22 ejercicios</li><li>Qué cambiar si te molesta la rodilla, la espalda o el hombro, y cuidados para quien tiene osteoporosis o la tensión alta</li>',1],
+  ['Sentadilla, puente, flexiones inclinadas y press de hombros con botellas.','Sentadilla, puente, flexiones en el sofá y botellas hacia arriba.',1],
+  ['Remo con mochila, peso muerto con mochila y ejercicios para la espalda alta, el agarre y el abdomen.','Remo e inclinación con mochila, y ejercicios para la espalda, las manos y la barriga.',1],
+  ['Cada ejercicio tiene un nivel 1 con apoyo y sin peso, pensado para empezar desde cero.','El ebook empieza con la página "Tu primer entrenamiento", y cada ejercicio tiene un nivel 1 más fácil, pensado para empezar desde cero.',1],
+  ['El plan no tiene saltos y cada ejercicio tiene una versión más fácil.','El plan no tiene saltos, cada ejercicio tiene una versión más fácil y una página te muestra qué cambiar si te molesta la rodilla.',1],
+  [EX,'<section>\n  <div class="wrap">\n    <div class="narrow">\n      <span class="eyebrow">Míralo por dentro</span>\n      <h2>Páginas reales del ebook</h2>\n      <p class="lead">La sesión del día ya viene en orden, y cada ejercicio muestra las fotos del movimiento, dónde debes notarlo y cómo respirar.</p>\n    </div>\n    <div class="inside">'+pf('pg-calendario','Calendario de 28 días','Calendario de 28 días')+pf('pg-sesion','Sesión A, con 3 niveles en cada ejercicio','La sesión del día, en 3 niveles')+pf('pg-ficha','Puente de glúteos y botellas hacia arriba, con la foto del inicio y del final','Foto del inicio y del final, paso a paso')+'</div>\n    <p class="note" style="text-align:center">Toca una página para verla en grande.</p>\n  </div>\n</section>\n\n'+EX,1]]);
  await Promise.all(J);
 };
