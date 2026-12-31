@@ -57,10 +57,11 @@ module.exports=async({fs,get,pub})=>{
 
  // 4. Spain: covers used by several pages
  for(const n of 'gluteos queime abdomen celulite forca prato rotinas receitas'.split(' '))J.push(img(n+'-es','img/capas/'+n+'.webp'));
+ J.push(img('queime-es-home','img/capas/queime-home.webp')); // the woman on the left, so the narrow card of the home page does not cut her
  edit(E+'index.html',[['src="img/b-abdomen.webp"','src="../img/capas/abdomen.webp"',1],['src="img/b-celulitis.webp"','src="../img/capas/celulite.webp"',1],['src="img/fuerza.webp"','src="../img/capas/forca.webp"',1]]);
  edit('index.html',[
   ['<img src="img/gluteos-portada.webp" loading="lazy" alt','<img src="img/capas/gluteos.webp" loading="lazy" style="object-position:left top" alt',1],
-  ['<img src="img/quema-portada.webp" loading="lazy" alt','<img src="img/capas/queime.webp" loading="lazy" style="object-position:left top" alt',1],
+  ['<img src="img/quema-portada.webp" loading="lazy" alt','<img src="img/capas/queime-home.webp" loading="lazy" style="object-position:left top" alt',1],
   ['17 ejercicios con versión fácil y difícil, y un calendario día a día.','17 ejercicios en 3 niveles, con foto del principio y del final, y un calendario día a día.',1],
   ['para todo el cuerpo, con opción sin saltos.','para todo el cuerpo, en 3 niveles y con opción sin saltos.',1]]);
 
