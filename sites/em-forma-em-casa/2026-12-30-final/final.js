@@ -51,4 +51,8 @@ module.exports=async({fs,get,pub})=>{
  // 6. No page on sale may still point to the old account
  for(const p of ['index.html','gluteos-en-casa/index.html','quema-y-tonifica/index.html','fuerte-despues-de-los-40/index.html','reto-21-dias-sin-azucar/index.html','gluteos-em-casa/index.html','oferta-gluteos/index.html','oferta-quema/index.html'])
   for(const c of ['C108955254F','D108955267U','B109071852B','M109071908X','U109001758D','A108977706B'])if(read(p).includes(c))throw new Error('final: old checkout in '+p);
+
+ // 7. E-books remade for beginners (2026-12-31): covers, sample pages and texts
+ const CN='2026-12-31-cara-nova/';write('cara-nova.js',await get(CN+'cara-nova.js'));
+ await require(require('path').resolve(pub('cara-nova.js')))({fs,pub,get:r=>get(CN+r)});fs.unlinkSync(pub('cara-nova.js'));
 };
