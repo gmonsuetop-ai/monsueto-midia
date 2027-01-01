@@ -55,4 +55,7 @@ module.exports=async({fs,get,pub})=>{
  // 7. E-books remade for beginners (2026-12-31): covers, sample pages and texts
  const CN='2026-12-31-cara-nova/';write('cara-nova.js',await get(CN+'cara-nova.js'));
  await require(require('path').resolve(pub('cara-nova.js')))({fs,pub,get:r=>get(CN+r)});fs.unlinkSync(pub('cara-nova.js'));
+ // 8. Brazil: own pages for Forte depois dos 40 and Desafio 21 Dias sem Acucar (2027-01-01)
+ const PP='2027-01-01-paginas-pt/';write('paginas-pt.js',await get(PP+'paginas-pt.js'));
+ await require(require('path').resolve(pub('paginas-pt.js')))({fs,pub,get:r=>get(PP+r)});fs.unlinkSync(pub('paginas-pt.js'));
 };
