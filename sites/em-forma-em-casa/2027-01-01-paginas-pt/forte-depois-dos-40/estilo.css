@@ -185,7 +185,7 @@ section{padding:60px 0}
 .opts{grid-template-columns:minmax(0,1fr)}.opt,button.btn{white-space:normal}.bar i{min-width:60px}
 .bump img{aspect-ratio:1}@media(min-width:900px){.bumps{grid-template-columns:repeat(4,1fr);max-width:none}}
 
-.buybar.mid .pre{font-weight:600;font-size:17px;color:var(--ink);margin:0 0 12px}
+.buybar.mid .pre{font-weight:600;font-size:17px;color:var(--ink);margin:0 auto 14px;max-width:24em;line-height:1.4;text-wrap:balance}
 @media(max-width:420px){.buybar.mid .btn{padding:18px 20px;font-size:17px;gap:7px}}
 /* paginas 2027-01-01 */
 .book{aspect-ratio:210/297}
